@@ -1,0 +1,74 @@
+# YOLO Vision Industry Base — .gitignore
+# ============================================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+eggs/
+*.egg
+.env
+*.manifest
+*.spec
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model weights
+*.pt
+*.onnx
+*.engine
+*.trt
+*.pth
+*.tar
+*.bin
+*.param
+
+# Dataset (symlinks / extracted)
+data/images/
+data/labels/
+data/coco/
+data/custom/
+*.zip
+*.tar.gz
+*.tgz
+
+# Training outputs
+runs/
+wandb/
+*.log
+
+# CMake / Build
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+Makefile
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Misc
+*.tmp
+*.temp

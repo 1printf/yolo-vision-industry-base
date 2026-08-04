@@ -1,0 +1,38 @@
+# ============================================================
+# YOLO Vision Industry Base — Python Dependencies
+# ============================================================
+
+# --- Core ---
+ultralytics>=8.2.0          # YOLOv8 / YOLO11 training & inference
+torch>=2.0.0                # PyTorch backend
+torchvision>=0.15.0         # Torchvision utilities
+
+# --- Data & Image Processing ---
+opencv-python>=4.8.0        # Image I/O & processing
+numpy>=1.24.0               # Array operations
+PyYAML>=6.0                 # YAML config parsing
+pillow>=10.0.0              # Image loading fallback
+
+# --- Export ---
+onnx>=1.14.0                # ONNX model I/O
+onnxruntime-gpu>=1.17.0     # ONNX GPU inference (or onnxruntime for CPU-only)
+
+# --- Optional: ONNX tools ---
+# onnx-simplifier>=0.4.35   # Simplify ONNX graphs (pip install onnx-simplifier)
+
+# --- Optional: TensorRT (Python bindings installed separately) ---
+# tensorrt>=8.6.1           # TensorRT Python API (match your CUDA/TensorRT install)
+
+# --- Optional: Evaluation ---
+# pycocotools>=2.0.7        # COCO metrics (pip install pycocotools)
+
+# --- Optional: Visualization ---
+# matplotlib>=3.7.0         # Confusion matrix & plots
+# seaborn>=0.12.0           # Enhanced visualizations
+
+# --- Optional: Logging & Experiment Tracking ---
+# wandb>=0.16.0             # Weights & Biases tracking
+# tensorboard>=2.14.0       # TensorBoard logging
+
+# --- Development ---
+pytest>=7.4.0               # Testing
