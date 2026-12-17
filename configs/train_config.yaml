@@ -1,0 +1,56 @@
+# ============================================================
+# YOLO Vision Industry Base — Training Configuration
+# ============================================================
+
+# --- Model ---
+model:
+  name: yolov8n.pt             # pretrained weights (yolov8n/s/m/l/x, yolov11n/s/m/l/x)
+  nc: 80                       # number of classes (override from dataset.yaml)
+
+# --- Dataset ---
+data: configs/dataset.yaml     # dataset yaml path
+
+# --- Training Hyperparameters ---
+train:
+  epochs: 300
+  batch: 16                    # batch size (per GPU)
+  imgsz: 640                   # input image size
+  workers: 8                   # dataloader workers
+  device: 0                    # GPU device (0,1,2… or 'cpu')
+  resume: false                # resume from last checkpoint
+  pretrained: true             # use pretrained weights
+
+# --- Optimizer ---
+optimizer:
+  type: AdamW                  # SGD / Adam / AdamW / RMSProp
+  lr0: 0.001                   # initial learning rate
+  lrf: 0.01                    # final lr factor (lr0 * lrf)
+  momentum: 0.937              # SGD momentum / AdamW beta1
+  weight_decay: 0.0005         # optimizer weight decay
+  warmup_epochs: 3.0           # warmup epochs (fractions ok)
+  warmup_momentum: 0.8         # warmup initial momentum
+  warmup_bias_lr: 0.1          # warmup initial bias lr
+
+# --- Augmentation ---
+augment:
+  hsv_h: 0.015                 # HSV-Hue augmentation (fraction)
+  hsv_s: 0.7                   # HSV-Saturation augmentation
+  hsv_v: 0.4                   # HSV-Value augmentation
+  degrees: 0.0                 # rotation (+/- deg)
+  translate: 0.1               # translation (+/- fraction)
+  scale: 0.5                   # scale (+/- gain)
+  shear: 0.0                   # shear (+/- deg)
+  perspective: 0.0             # perspective (+/- fraction)
+  flipud: 0.0                  # flip up-down probability
+  fliplr: 0.5                  # flip left-right probability
+  mosaic: 1.0                  # mosaic augmentation probability
+  mixup: 0.0                   # mixup augmentation probability
+  copy_paste: 0.0              # segment copy-paste probability
+
+# --- Logging & Checkpoints ---
+log:
+  project: yolo-vision-industry-base
+  name: train                  # run name
+  exist_ok: false              # overwrite existing run
+  save_period: 10              # save checkpoint every N epochs
+  save_dir: runs/train         # checkpoint output dir

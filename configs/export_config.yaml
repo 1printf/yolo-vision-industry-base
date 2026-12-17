@@ -1,0 +1,33 @@
+# ============================================================
+# YOLO Vision Industry Base — Model Export Configuration
+# ============================================================
+
+# --- Source Model ---
+source:
+  weights: runs/train/weights/best.pt   # trained weights path
+  imgsz: 640                             # input image size
+
+# --- ONNX Export ---
+onnx:
+  opset: 17                  # ONNX opset version
+  dynamic: true              # dynamic batch size
+  half: false                # FP16 weights
+  simplify: true             # run onnx-simplifier
+  nms: false                 # include NMS in graph
+
+# --- TensorRT Export (via torch2trt / onnx2trt) ---
+tensorrt:
+  fp16: true                 # FP16 inference
+  int8: false                # INT8 quantization
+  workspace: 4               # GPU memory workspace (GB)
+  max_batch_size: 16         # max dynamic batch
+
+# --- OpenVINO Export ---
+openvino:
+  half: false
+  int8: false
+
+# --- CoreML Export ---
+coreml:
+  half: false
+  nms: false
