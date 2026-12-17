@@ -24,6 +24,35 @@
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart TD
+    CFG["YAML Configs<br/>dataset.yaml · train_config.yaml · export_config.yaml"]
+    TRAIN["Training · scripts/train.py<br/>Ultralytics YOLOv8/YOLO11 · Augmentation &amp; AdamW"]
+    VAL["Validation · scripts/val.py<br/>mAP@50/50-95 · Per-Class AP · Confusion Matrix"]
+    PRED["Inference · scripts/predict.py<br/>Image / Video / Webcam / Batch"]
+    EXP["Export · scripts/export.py<br/>ONNX · TensorRT FP16 · OpenVINO"]
+    BENCH["Benchmark · scripts/benchmark.py<br/>PyTorch vs ONNX vs TensorRT Latency"]
+    TRT["TensorRT C++ Engine<br/>Letterbox Preprocess → EnqueueV3 → NMS"]
+
+    CFG --> TRAIN --> VAL
+    VAL --> PRED
+    VAL --> EXP
+    VAL --> BENCH
+    EXP --> TRT
+    EXP --> BENCH
+
+    classDef cfg fill:#1e293b,stroke:#38bdf8,color:#f8fafc
+    classDef core fill:#172554,stroke:#60a5fa,color:#f8fafc
+    classDef deploy fill:#0f291e,stroke:#34d399,color:#f8fafc
+    class CFG cfg
+    class TRAIN,VAL,PRED core
+    class EXP,BENCH,TRT deploy
+```
+
+---
+
 ## Project Structure
 
 ```

@@ -29,40 +29,30 @@
 
 ## 架构概览
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                      配置层 (YAML)                          │
-│  dataset.yaml │ train_config.yaml │ export_config.yaml      │
-└────────────────────────┬────────────────────────────────────┘
-                         │
-┌────────────────────────▼────────────────────────────────────┐
-│                      训练层                                 │
-│  scripts/train.py  →  Ultralytics YOLO  →  runs/           │
-│  (数据增强: Mosaic/Mixup/HSV扰动  超参: AdamW/余弦退火)     │
-└────────────────────────┬────────────────────────────────────┘
-                         │
-┌────────────────────────▼────────────────────────────────────┐
-│                      评估层                                 │
-│  scripts/val.py  →  mAP@50/75/50-95  每类AP  混淆矩阵       │
-│  utils/metrics.py  →  COCO指标  pycocotools                 │
-└────────────────────────┬────────────────────────────────────┘
-                         │
-        ┌────────────────┼────────────────┐
-        ▼                ▼                ▼
-┌──────────────┐ ┌──────────────┐ ┌──────────────┐
-│   推理层      │ │   导出层      │ │  性能测试     │
-│ predict.py   │ │ export.py    │ │ benchmark.py │
-│ 图/视频/摄像头│ │ ONNX/TRT/    │ │ FPS/延迟对比  │
-│              │ │ OpenVINO/    │ │ PyTorch vs   │
-│              │ │ CoreML/TFLite│ │ ONNX vs TRT  │
-└──────────────┘ └──────┬───────┘ └──────────────┘
-                        │
-               ┌────────▼────────┐
-               │ TensorRT C++    │
-               │ 部署引擎        │
-               │ (预处理/推理/   │
-               │  后处理/NMS)    │
-               └─────────────────┘
+```mermaid
+flowchart TD
+    CFG["YAML 配置层<br/>dataset.yaml · train_config.yaml · export_config.yaml"]
+    TRAIN["训练模块 scripts/train.py<br/>Ultralytics YOLOv8/YOLO11 · Mosaic/Mixup/HSV"]
+    VAL["验证评估 scripts/val.py<br/>mAP@50/50-95 · 分类别 AP · 混淆矩阵"]
+    PRED["多模式推理 scripts/predict.py<br/>图片 / 视频 / 摄像头 / 批量目录"]
+    EXP["多格式导出 scripts/export.py<br/>ONNX · TensorRT FP16 · OpenVINO"]
+    BENCH["性能测速 scripts/benchmark.py<br/>PyTorch vs ONNX vs TensorRT 延迟对比"]
+    TRT["TensorRT C++ 推理引擎<br/>Letterbox 预处理 → EnqueueV3 → NMS 后处理"]
+
+    CFG --> TRAIN
+    TRAIN --> VAL
+    VAL --> PRED
+    VAL --> EXP
+    VAL --> BENCH
+    EXP --> TRT
+    EXP --> BENCH
+
+    classDef cfg fill:#1e293b,stroke:#38bdf8,color:#f8fafc
+    classDef core fill:#172554,stroke:#60a5fa,color:#f8fafc
+    classDef deploy fill:#0f291e,stroke:#34d399,color:#f8fafc
+    class CFG cfg
+    class TRAIN,VAL,PRED core
+    class EXP,BENCH,TRT deploy
 ```
 
 ---
